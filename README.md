@@ -1,43 +1,60 @@
-# Astro Starter Kit: Minimal
+# 🎓 Plataforma Educativa MCP — 2026
 
-```sh
-pnpm create astro@latest -- --template minimal
+Una plataforma de gestión de aprendizaje (LMS) estática de alto rendimiento construida con **Astro**, **Tailwind CSS** y **MDX**, integrada con **Google Classroom** y desplegada en **Firebase Hosting**.
+
+## 🚀 Inicio Rápido
+
+### Prerrequisitos
+- Node.js (v20 o superior)
+- pnpm o npm
+- Credenciales de Google Cloud (`credentials.json`) en la raíz del proyecto.
+
+### Instalación
+```bash
+pnpm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Ejecución Local
+```bash
+pnpm dev
+```
+La aplicación estará disponible en `http://localhost:4321`.
 
-## 🚀 Project Structure
+## 🛠️ Scripts de Automatización
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+### 1. Procesamiento de Matrículas (JSON → Astro)
+Normaliza el archivo `cursos-2026/2026.json` y genera las colecciones de contenido.
+```bash
+node scripts/process_data.js
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### 2. Generación de Lecciones (PDF → MDX)
+Convierte todos los PDFs alojados en `contenido/` a lecciones interactivas en MDX.
+```bash
+node scripts/pdf_to_mdx.js
+```
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### 3. Orquestación Google Classroom
+Crea los cursos, matricula alumnos (si aplica) y publica el anuncio con la URL del portal.
+```bash
+node scripts/classroom_orchestrator.js
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 🏗️ Despliegue en Producción
 
-## 🧞 Commands
+Para compilar y desplegar en Firebase Hosting:
+```bash
+pnpm build
+pnpm dlx firebase-tools deploy --only hosting
+```
+URL de producción: **[https://plataforma-educativa-mvp.web.app](https://plataforma-educativa-mvp.web.app)**
 
-All commands are run from the root of the project, from a terminal:
+## 📂 Estructura del Proyecto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+- `src/pages/cursos/`: Generación dinámica de rutas de aprendizaje.
+- `src/components/`: Componentes web interactivos (Quiz, Gráficos).
+- `contenido/`: Almacén de PDFs de origen.
+- `docs/`: Documentación técnica detallada (Arquitectura, Credenciales).
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## 📄 Licencia
+Este proyecto es privado para uso institucional.

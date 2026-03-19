@@ -1,0 +1,13 @@
+{
+  "id": 1006,
+  "nombre": "Javier",
+  "apellido": "Ruiz",
+  "email": "javier.ruiz@ejemplo.com",
+  "telefono": "+34 600 666 777",
+  "fecha_nacimiento": "2004-12-18",
+  "direccion": "Gran Vía 55, Madrid",
+  "cursosMatriculados": [
+    102,
+    202
+  ]
+}

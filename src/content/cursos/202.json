@@ -1,0 +1,23 @@
+{
+  "id": 202,
+  "nombre": "Desarrollo Web Full Stack",
+  "profesor_id": 2,
+  "descripcion": "Curso completo de desarrollo web con HTML, CSS, JavaScript y Node.js",
+  "aula": "LAB202",
+  "horario": "Martes y Jueves 18:00-20:00",
+  "profesor": {
+    "id": 2,
+    "nombre": "Jeffry",
+    "apellido": "Castro",
+    "especialidad": "Informática",
+    "email": "jeffcb88@gmail.com",
+    "telefono": "+34 600 654 321"
+  },
+  "alumnos": [
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ]
+}

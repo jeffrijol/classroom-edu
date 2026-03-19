@@ -1,0 +1,22 @@
+{
+  "id": 201,
+  "nombre": "Fundamentos de Programación",
+  "profesor_id": 2,
+  "descripcion": "Introducción a la lógica de programación con Python",
+  "aula": "LAB201",
+  "horario": "Lunes y Miércoles 14:00-16:00",
+  "profesor": {
+    "id": 2,
+    "nombre": "Jeffry",
+    "apellido": "Castro",
+    "especialidad": "Informática",
+    "email": "jeffcb88@gmail.com",
+    "telefono": "+34 600 654 321"
+  },
+  "alumnos": [
+    1002,
+    1003,
+    1007,
+    1008
+  ]
+}

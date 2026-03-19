@@ -1,0 +1,13 @@
+{
+  "id": 1004,
+  "nombre": "Carlos",
+  "apellido": "Fernández",
+  "email": "carlos.fernandez@ejemplo.com",
+  "telefono": "+34 600 444 555",
+  "fecha_nacimiento": "2004-09-10",
+  "direccion": "Calle Real 22, Sevilla",
+  "cursosMatriculados": [
+    101,
+    202
+  ]
+}

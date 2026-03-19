@@ -1,17 +1,33 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Welcome from '../components/Welcome.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Bienvenido">
+  <div class="flex flex-col items-center justify-center min-h-[60vh] text-center max-w-3xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/50 text-blue-700 text-sm font-semibold border border-blue-200/50">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+      </span>
+      Plataforma MVP Activa
+    </div>
+    
+    <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-slate-900 drop-shadow-sm">
+      Aprende sin <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">límites</span>
+    </h1>
+    
+    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed font-medium">
+      Una experiencia educativa ultrarrápida, diseñada para que te concentres en lo más importante: tu aprendizaje.
+    </p>
+
+    <div class="flex gap-4 pt-4">
+      <button class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all duration-300">
+        Comenzar Ahora
+      </button>
+      <button class="px-8 py-3.5 rounded-xl bg-white text-slate-700 font-semibold text-lg border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm transition-all duration-300">
+        Ver Cursos
+      </button>
+    </div>
+  </div>
+</Layout>

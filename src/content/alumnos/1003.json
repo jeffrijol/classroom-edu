@@ -1,0 +1,13 @@
+{
+  "id": 1003,
+  "nombre": "María",
+  "apellido": "López",
+  "email": "maria.lopez@ejemplo.com",
+  "telefono": "+34 600 333 444",
+  "fecha_nacimiento": "2005-11-02",
+  "direccion": "Plaza España 3, Valencia",
+  "cursosMatriculados": [
+    101,
+    201
+  ]
+}

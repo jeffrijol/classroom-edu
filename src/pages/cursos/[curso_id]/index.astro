@@ -1,0 +1,102 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export async function getStaticPaths() {
+  const cursos = await getCollection('cursos');
+  return cursos.map(curso => ({
+    params: { curso_id: curso.data.id.toString() },
+    props: { curso },
+  }));
+}
+
+// Interfaz para que Typescript no de errores en IDE
+interface Props {
+  curso: CollectionEntry<'cursos'>;
+}
+
+const { curso } = Astro.props as Props;
+const { curso_id } = Astro.params;
+
+// Validar en tiempo de construcción si existen archivos MDX de lecciones.
+const mdxDir = path.join(process.cwd(), 'src', 'pages', 'cursos', curso_id as string);
+let lecciones: string[] = [];
+let enConstruccion = true;
+
+if (fs.existsSync(mdxDir)) {
+  const archivos = fs.readdirSync(mdxDir).filter((file: string) => file.endsWith('.mdx'));
+  if (archivos.length > 0) {
+    enConstruccion = false;
+    lecciones = archivos.map((f: string) => f.replace('.mdx', ''));
+  }
+}
+---
+
+<Layout title={`Curso: ${curso.data.nombre}`}>
+  <main class="max-w-4xl mx-auto py-12 px-6">
+    <a href="/cursos" class="inline-flex items-center text-slate-500 hover:text-blue-600 font-medium mb-8 transition-colors group">
+      <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver al Catálogo
+    </a>
+
+    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-[2.5rem] p-10 md:p-14 text-white shadow-2xl shadow-slate-900/40 mb-12 relative overflow-hidden group">
+      <div class="absolute -right-32 -top-32 w-96 h-96 bg-blue-500 rounded-full blur-[100px] opacity-30 group-hover:opacity-40 transition-opacity duration-1000"></div>
+      <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-indigo-500 rounded-full blur-[100px] opacity-20"></div>
+      <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="inline-flex items-center px-4 py-1.5 bg-white/10 text-blue-100 text-sm font-semibold rounded-full border border-white/20 backdrop-blur-md shadow-sm">
+            🏢 Aula: {curso.data.aula}
+          </span>
+          <span class="inline-flex items-center px-4 py-1.5 bg-blue-500/20 text-blue-100 text-sm font-semibold rounded-full border border-blue-400/30 backdrop-blur-md shadow-sm">
+            ⏰ {curso.data.horario}
+          </span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight leading-tight">{curso.data.nombre}</h1>
+        <p class="text-slate-300 text-lg md:text-xl max-w-2xl leading-relaxed opacity-90">{curso.data.descripcion}</p>
+      </div>
+    </div>
+
+    {enConstruccion ? (
+      <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-12 text-center border border-amber-100 flex flex-col items-center shadow-lg shadow-amber-900/5 animate-in slide-in-from-bottom-5 fade-in duration-500">
+         <div class="w-24 h-24 bg-gradient-to-br from-amber-100 to-orange-50 text-amber-500 rounded-full flex items-center justify-center mb-8 ring-8 ring-amber-50/50 shadow-inner">
+           <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+         </div>
+         <h2 class="text-4xl font-extrabold text-amber-900 mb-4 tracking-tight">Estamos trabajando en ello</h2>
+         <p class="text-amber-700/80 text-lg max-w-md font-medium leading-relaxed">El material de lectura y cuestionarios para este curso aún se está preparando. ¡Vuelve pronto!</p>
+      </div>
+    ) : (
+      <div class="space-y-8 animate-in slide-in-from-bottom-5 fade-in duration-500">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
+             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+          <h2 class="text-3xl font-bold text-slate-800 tracking-tight">
+            Material de Estudio
+          </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-4">
+          {lecciones.map((leccion, idx) => (
+            <a href={`/cursos/${curso.data.id}/${leccion}`} class="group flex items-center p-6 bg-white rounded-2xl border border-slate-200 hover:border-blue-400 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-white hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+              <div class="w-14 h-14 bg-slate-50 text-slate-400 group-hover:bg-blue-100 group-hover:text-blue-600 rounded-2xl flex items-center justify-center font-black text-xl mr-6 transition-all border border-slate-100 group-hover:border-blue-200 group-hover:shadow-inner">
+                {idx + 1}
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold text-slate-800 group-hover:text-blue-700 capitalize transition-colors tracking-tight">{leccion.replace(/-/g, ' ')}</h3>
+                <div class="flex items-center gap-3 mt-1.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-100">Lectura Clave</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">Incluye Cuestionario</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-50 text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all transform group-hover:-translate-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </main>
+</Layout>

@@ -1,0 +1,13 @@
+{
+  "id": 1008,
+  "nombre": "Daniel",
+  "apellido": "Moreno",
+  "email": "daniel.moreno@ejemplo.com",
+  "telefono": "+34 600 888 999",
+  "fecha_nacimiento": "2004-04-12",
+  "direccion": "Paseo del Prado 8, Madrid",
+  "cursosMatriculados": [
+    201,
+    202
+  ]
+}

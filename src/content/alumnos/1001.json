@@ -1,0 +1,13 @@
+{
+  "id": 1001,
+  "nombre": "Ana",
+  "apellido": "García",
+  "email": "ana.garcia@ejemplo.com",
+  "telefono": "+34 600 111 222",
+  "fecha_nacimiento": "2005-03-15",
+  "direccion": "Calle Mayor 10, Madrid",
+  "cursosMatriculados": [
+    101,
+    102
+  ]
+}

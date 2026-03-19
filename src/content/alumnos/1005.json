@@ -1,0 +1,13 @@
+{
+  "id": 1005,
+  "nombre": "Laura",
+  "apellido": "Pérez",
+  "email": "laura.perez@ejemplo.com",
+  "telefono": "+34 600 555 666",
+  "fecha_nacimiento": "2005-01-30",
+  "direccion": "Carrer de Gràcia 78, Barcelona",
+  "cursosMatriculados": [
+    102,
+    202
+  ]
+}

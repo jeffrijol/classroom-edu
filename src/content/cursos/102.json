@@ -1,0 +1,21 @@
+{
+  "id": 102,
+  "nombre": "Inglés Intermedio B1",
+  "profesor_id": 1,
+  "descripcion": "Curso de inglés intermedio con enfoque en conversación",
+  "aula": "A102",
+  "horario": "Martes y Jueves 16:00-18:00",
+  "profesor": {
+    "id": 1,
+    "nombre": "Junior",
+    "apellido": "Castro",
+    "especialidad": "Inglés",
+    "email": "jeffcb88@gmail.com",
+    "telefono": "+34 600 123 456"
+  },
+  "alumnos": [
+    1001,
+    1005,
+    1006
+  ]
+}

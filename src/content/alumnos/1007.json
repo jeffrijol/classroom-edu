@@ -1,0 +1,13 @@
+{
+  "id": 1007,
+  "nombre": "Sofía",
+  "apellido": "Díaz",
+  "email": "sofia.diaz@ejemplo.com",
+  "telefono": "+34 600 777 888",
+  "fecha_nacimiento": "2005-06-25",
+  "direccion": "Calle San Fernando 12, Zaragoza",
+  "cursosMatriculados": [
+    201,
+    202
+  ]
+}

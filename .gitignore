@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Google OAuth secrets — NUNCA subir al repo
+credentials.json
+token.json
+
 # macOS-specific files
 .DS_Store
 

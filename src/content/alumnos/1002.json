@@ -1,0 +1,13 @@
+{
+  "id": 1002,
+  "nombre": "Luis",
+  "apellido": "Martínez",
+  "email": "luis.martinez@ejemplo.com",
+  "telefono": "+34 600 222 333",
+  "fecha_nacimiento": "2004-07-22",
+  "direccion": "Avda. Libertad 45, Barcelona",
+  "cursosMatriculados": [
+    101,
+    201
+  ]
+}

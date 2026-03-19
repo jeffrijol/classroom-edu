@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Plataforma Educativa interactiva y rápida." />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | EduPlatform</title>
+  </head>
+  <body class="min-h-screen flex flex-col relative">
+    {/* Fondo sutil con glassmorphism general */}
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/40 via-slate-50 to-slate-50 pointer-events-none"></div>
+    
+    <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/70 border-b border-slate-200/50 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+            E
+          </div>
+          <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-700">EduPlatform</span>
+        </a>
+        <nav class="hidden sm:flex gap-8">
+          <a href="/" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Inicio</a>
+          <a href="/cursos" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Cursos Disponibles</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <slot />
+    </main>
+
+    <footer class="mt-auto border-t border-slate-200/50 bg-white/50 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+        <p class="text-sm font-medium text-slate-500">
+          &copy; {new Date().getFullYear()} EduPlatform MVP. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

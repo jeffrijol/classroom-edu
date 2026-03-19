@@ -1,0 +1,146 @@
+{
+  "profesores": [
+    {
+      "id": 1,
+      "nombre": "Junior",
+      "apellido": "Castro",
+      "especialidad": "Inglés",
+      "email": "jeffcb88@gmail.com",
+      "telefono": "+34 600 123 456"
+    },
+    {
+      "id": 2,
+      "nombre": "Jeffry",
+      "apellido": "Castro",
+      "especialidad": "Informática",
+      "email": "jeffcb88@gmail.com",
+      "telefono": "+34 600 654 321"
+    }
+  ],
+  "cursos": [
+    {
+      "id": 101,
+      "nombre": "Inglés Básico A1",
+      "profesor_id": 1,
+      "descripcion": "Curso introductorio de inglés para principiantes",
+      "aula": "A101",
+      "horario": "Lunes y Miércoles 10:00-12:00"
+    },
+    {
+      "id": 102,
+      "nombre": "Inglés Intermedio B1",
+      "profesor_id": 1,
+      "descripcion": "Curso de inglés intermedio con enfoque en conversación",
+      "aula": "A102",
+      "horario": "Martes y Jueves 16:00-18:00"
+    },
+    {
+      "id": 201,
+      "nombre": "Fundamentos de Programación",
+      "profesor_id": 2,
+      "descripcion": "Introducción a la lógica de programación con Python",
+      "aula": "LAB201",
+      "horario": "Lunes y Miércoles 14:00-16:00"
+    },
+    {
+      "id": 202,
+      "nombre": "Desarrollo Web Full Stack",
+      "profesor_id": 2,
+      "descripcion": "Curso completo de desarrollo web con HTML, CSS, JavaScript y Node.js",
+      "aula": "LAB202",
+      "horario": "Martes y Jueves 18:00-20:00"
+    }
+  ],
+  "alumnos": [
+    {
+      "id": 1001,
+      "nombre": "Ana",
+      "apellido": "García",
+      "email": "ana.garcia@ejemplo.com",
+      "telefono": "+34 600 111 222",
+      "fecha_nacimiento": "2005-03-15",
+      "direccion": "Calle Mayor 10, Madrid"
+    },
+    {
+      "id": 1002,
+      "nombre": "Luis",
+      "apellido": "Martínez",
+      "email": "luis.martinez@ejemplo.com",
+      "telefono": "+34 600 222 333",
+      "fecha_nacimiento": "2004-07-22",
+      "direccion": "Avda. Libertad 45, Barcelona"
+    },
+    {
+      "id": 1003,
+      "nombre": "María",
+      "apellido": "López",
+      "email": "maria.lopez@ejemplo.com",
+      "telefono": "+34 600 333 444",
+      "fecha_nacimiento": "2005-11-02",
+      "direccion": "Plaza España 3, Valencia"
+    },
+    {
+      "id": 1004,
+      "nombre": "Carlos",
+      "apellido": "Fernández",
+      "email": "carlos.fernandez@ejemplo.com",
+      "telefono": "+34 600 444 555",
+      "fecha_nacimiento": "2004-09-10",
+      "direccion": "Calle Real 22, Sevilla"
+    },
+    {
+      "id": 1005,
+      "nombre": "Laura",
+      "apellido": "Pérez",
+      "email": "laura.perez@ejemplo.com",
+      "telefono": "+34 600 555 666",
+      "fecha_nacimiento": "2005-01-30",
+      "direccion": "Carrer de Gràcia 78, Barcelona"
+    },
+    {
+      "id": 1006,
+      "nombre": "Javier",
+      "apellido": "Ruiz",
+      "email": "javier.ruiz@ejemplo.com",
+      "telefono": "+34 600 666 777",
+      "fecha_nacimiento": "2004-12-18",
+      "direccion": "Gran Vía 55, Madrid"
+    },
+    {
+      "id": 1007,
+      "nombre": "Sofía",
+      "apellido": "Díaz",
+      "email": "sofia.diaz@ejemplo.com",
+      "telefono": "+34 600 777 888",
+      "fecha_nacimiento": "2005-06-25",
+      "direccion": "Calle San Fernando 12, Zaragoza"
+    },
+    {
+      "id": 1008,
+      "nombre": "Daniel",
+      "apellido": "Moreno",
+      "email": "daniel.moreno@ejemplo.com",
+      "telefono": "+34 600 888 999",
+      "fecha_nacimiento": "2004-04-12",
+      "direccion": "Paseo del Prado 8, Madrid"
+    }
+  ],
+  "matriculas": [
+    { "alumno_id": 1001, "curso_id": 101, "fecha_matricula": "2025-01-10" },
+    { "alumno_id": 1002, "curso_id": 101, "fecha_matricula": "2025-01-12" },
+    { "alumno_id": 1003, "curso_id": 101, "fecha_matricula": "2025-01-15" },
+    { "alumno_id": 1004, "curso_id": 101, "fecha_matricula": "2025-01-20" },
+    { "alumno_id": 1001, "curso_id": 102, "fecha_matricula": "2025-01-10" },
+    { "alumno_id": 1005, "curso_id": 102, "fecha_matricula": "2025-01-18" },
+    { "alumno_id": 1006, "curso_id": 102, "fecha_matricula": "2025-01-22" },
+    { "alumno_id": 1002, "curso_id": 201, "fecha_matricula": "2025-02-01" },
+    { "alumno_id": 1003, "curso_id": 201, "fecha_matricula": "2025-02-03" },
+    { "alumno_id": 1007, "curso_id": 201, "fecha_matricula": "2025-02-05" },
+    { "alumno_id": 1008, "curso_id": 201, "fecha_matricula": "2025-02-07" },
+    { "alumno_id": 1004, "curso_id": 202, "fecha_matricula": "2025-02-10" },
+    { "alumno_id": 1005, "curso_id": 202, "fecha_matricula": "2025-02-12" },
+    { "alumno_id": 1006, "curso_id": 202, "fecha_matricula": "2025-02-14" },
+    { "alumno_id": 1007, "curso_id": 202, "fecha_matricula": "2025-02-16" },
+    { "alumno_id": 1008, "curso_id": 202, "fecha_matricula": "2025-02-18" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": 101,
+  "nombre": "Inglés Básico A1",
+  "profesor_id": 1,
+  "descripcion": "Curso introductorio de inglés para principiantes",
+  "aula": "A101",
+  "horario": "Lunes y Miércoles 10:00-12:00",
+  "profesor": {
+    "id": 1,
+    "nombre": "Junior",
+    "apellido": "Castro",
+    "especialidad": "Inglés",
+    "email": "jeffcb88@gmail.com",
+    "telefono": "+34 600 123 456"
+  },
+  "alumnos": [
+    1001,
+    1002,
+    1003,
+    1004
+  ]
+}
